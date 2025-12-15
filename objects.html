@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Objects</title>
+</head>
+<body>
+
+<h1>JavaScript Objects</h1>
+
+<h2>Object Properties</h2>
+<p id="properties"></p>
+
+<h2>Object Method</h2>
+<p id="method"></p>
+
+<h2>Loop Through Object</h2>
+<p id="loopObject"></p>
+
+<script>
+  
+  let student = {
+    name: "John",
+    age: 20,
+    course: "Computer Science",
+
+  
+    getDetails: function () {
+      return this.name + " is " + this.age + " years old and studies " + this.course;
+    }
+  };
+
+
+  
+  document.getElementById("properties").innerHTML =
+    "Name: " + student.name + "<br>" +
+    "Age: " + student.age + "<br>" +
+    "Course: " + student.course;
+
+  document.getElementById("method").innerHTML = student.getDetails();
+
+  let output = "";
+  for (let key in student) {
+    if (typeof student[key] !== "function") {
+      output += key + ": " + student[key] + "<br>";
+    }
+  }
+
+  document.getElementById("loopObject").innerHTML = output;
+</script>
+
+</body>
+</html>
